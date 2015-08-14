@@ -4,6 +4,11 @@ The following describes the steps for setting up a continuous integration deploy
 
 The deploy upgrades docker and docker-compose, fetches the latest `docker-compose.yml`, pulls the latest images, and restarts the containers.
 
+When creating your server, make sure all necessary firewall ports are open. As of now the necessary ports are:
+* 15672 (RabbitMQ Admin)
+
+All usernames and passwords can be found in `docker-compose.yml` and `example.secrets.env`.
+
 1. As root, install docker and docker-compose:
 
         apt-get update
@@ -26,7 +31,7 @@ The deploy upgrades docker and docker-compose, fetches the latest `docker-compos
 
         export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
 
-        #Uograde docker and docker-compose
+        #Upgrade docker and docker-compose
         curl -sSL https://get.docker.com/ > get_docker.sh
         if [ "$?" != "0" ]; then
         	error_exit "Downloading docker install failed"
@@ -43,11 +48,11 @@ The deploy upgrades docker and docker-compose, fetches the latest `docker-compos
         fi
 
         #Get files
-        curl -L https://github.com/gwu-libraries/sfm/raw/t6-docker/docker-compose.yml > docker-compose.yml
+        curl -L https://github.com/gwu-libraries/sfm/raw/master/docker-compose.yml > docker-compose.yml
         if [ "$?" != "0" ]; then
                 error_exit "Fetching docker-compose.yml failed"
         fi
-        curl -L https://github.com/gwu-libraries/sfm/raw/t6-docker/example.secrets.env > secrets.env
+        curl -L https://github.com/gwu-libraries/sfm/raw/master/example.secrets.env > secrets.env
         if [ "$?" != "0" ]; then
                 error_exit "Fetching secrets.env failed"
         fi
