@@ -2,7 +2,7 @@ Welcome to the sfm wiki!
 
 We will be posting docs here related to the scope, design, and development of sfm.  For documentation specific to sfm installation, configuration, and day-to-day operations, see the [read the docs link to come].
 
-## Project scope and background
+### Project scope and background
 
 * [[Project scope|Project-scope:-Social-Feed-Manager]]
 
@@ -13,4 +13,4 @@ We will be posting docs here related to the scope, design, and development of sf
 
 * Funding history
 
-## For developers
+### For developers
