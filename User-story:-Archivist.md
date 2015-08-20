@@ -77,5 +77,6 @@ Where appropriate, Owen provides a link to the collection or seed set in SFM.
 
 He decides to update the description every 6 months.
 
-## Visualization of Arrangement
+### Visualization of Arrangement
 
+[[images/user-story-archivist-viz.png]]
