@@ -20,6 +20,8 @@ As part of our NHPRC-funded work in spring/summer 2015, we re-evaluated the scop
 
 ### For developers
 
+Our list for discussion about the project is [sfm-dev](https://groups.google.com/forum/#!forum/sfm-dev).  Please feel welcome to join and post questions there.
+
 More to follow, soon.
 
 
