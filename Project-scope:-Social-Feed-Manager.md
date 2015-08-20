@@ -1,5 +1,3 @@
-# Project scope:  Social Feed Manager
-
 ## Objectives
 
 Social Feed Manager empowers social media researchers, students, archivists, librarians, and others to define and collect datasets from social media services. To support this work, SFM presents an easy-to-use web-based user interface that lets individuals define collections comprising sets of targeted accounts, keywords, and other search strategies appropriate to different platforms, and lets users authorize SFM to collect data from those accounts, keywords, searches, and related web resources on those individuals' behalf. Behind the scenes, SFM uses a set of carefully managed processes to crawl, collect, and store this data, recording its actions in detail. Collected information and metadata about crawls are then available to users, who may extract, filter, and export these to formats appropriate to their work.
