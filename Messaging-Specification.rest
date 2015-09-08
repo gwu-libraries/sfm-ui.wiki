@@ -1,0 +1,71 @@
+=====================================
+ Messaging Specification - **Draft**
+=====================================
+
+This is a **draft**. Once it is more stable, it will be moved to `docs/`.
+
+--------------------------
+ Harvest-related messages
+--------------------------
+
+Background information
+======================
+* A requester is an application that requests that a harvest be performed. A
+  requester may also want to monitor the status of a harvest. In the current
+  architecture, the SFM UI serves the role of requester.
+* A stream harvest is a harvest that is intended to continue indefinitely until
+  terminated. A harvest of a `Twitter public stream <https://dev.twitter.com/streaming/public>`_
+  is an example of a stream harvest. A stream harvest is different from a non-stream
+  harvest in that a requester must both start and optionally stop a stream harvest.
+  Following the naming conventions from Twitter, a harvest of a REST, non-streaming API
+  will be referred to as a REST harvest.
+* Depending on the implementation, a harvester may produce a single warc or multiple warcs. It
+  is likely that in general stream harvests will result in multiple warcs, but REST harvest will
+  result in a single warc.
+
+Message flow
+============
+
+The following is the message flow for a harvester performing a REST harvest and 
+creating a single warc:
+
+1. Requester publishes a harvest start message.
+2. Upon receiving the harvest message, a harvester:
+   1. Makes the appropriate api calls.
+   2. Extracts urls for web resources from the results.
+   3. Writes the api calls to a warc.
+3. Upon completing the api harvest, the harvester:
+   1. Publishes a web harvest message containing the extracted urls.
+   2. Publishes a warc created message.
+   3. Publishes a harvest status message with the status of `completed success` or `completed failure`.
+
+
+The following is the message flow for a harvester performing a stream harvest and 
+creating multiple warcs:
+
+1. Requester publishes a harvest start message.
+2. Upon receiving the harvest message, a harvester:
+   1. Opens the api stream.
+   2. Extracts urls for web resources from the results.
+   3. Writes the stream results to a warc.
+3. When rotating to a new warc, the harvester publishes a warc created message.
+4. At intervals during the harvest, the harvester:
+   1. Publishes a web harvest message containing extracted urls.
+   2. Publishes a harvest status message with the status of `running`.
+5. When ready to stop, the requester publishes a harvest stop message.
+6. Upon receiving the harvest stop message, the harvester:
+   1. Closes the api stream.
+   2. Publishes a final web harvest message containing extracted urls.
+   3. Publishes a final warc created message.
+   4. Publishes a final harvest status message with the status of `completed success` or `completed failure`.
+
+Notes:
+* Any harvester may send harvest status messages with the status of `running` before the final
+  harvest status message. A harvester performing a stream harvest must send harvest status messages
+  at regular intervals.
+* A requester should not send harvest stop messages for a REST harvest. A harvester 
+  performing a REST harvest may ignore harvest stop messages.
+
+-------------------------
+ Export-related messages
+-------------------------
