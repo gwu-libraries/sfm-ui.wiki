@@ -71,7 +71,6 @@ creating multiple warcs:
    3. Publishes a final warc created message.
    4. Publishes a final harvest status message with the status of `completed success` or `completed failure`.
 
-Notes:
 * Any harvester may send harvest status messages with the status of `running` before the final
   harvest status message. A harvester performing a stream harvest must send harvest status messages
   at regular intervals.
