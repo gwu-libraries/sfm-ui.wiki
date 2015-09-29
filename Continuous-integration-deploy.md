@@ -48,7 +48,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         fi
 
         #Get files
-        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/docker-compose.yml > docker-compose.yml
+        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/master.docker-compose.yml > docker-compose.yml
         if [ "$?" != "0" ]; then
                 error_exit "Fetching docker-compose.yml failed"
         fi
