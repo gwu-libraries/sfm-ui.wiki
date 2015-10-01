@@ -69,6 +69,16 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
                 error_exit "Bringing up containers failed"
         fi
 
+        #Run smoke tests
+        docker pull gwul/sfm-docker-smoke
+        if [ "$?" != "0" ]; then
+                error_exit "Pulling smoke test failed"
+        fi
+        docker run --rm --link ubuntu_sfmmasterrabbit_1:mq --link ubuntu_sfmmasterapp_1:ui gwul/sfm-docker-smoke
+        if [ "$?" != "0" ]; then
+                error_exit "Smoke test failed"
+        fi
+
         echo "SFM CI deploy: Succeeded"
 
 and then make executable:
