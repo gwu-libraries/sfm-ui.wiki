@@ -4,16 +4,38 @@
 
 This is a **draft**. Once it is more stable, it will be moved to `docs/`.
 
+--------------
+ Introduction
+--------------
+
+SFM is architected as a number of components that exchange messages via a messaging
+queue. To implement functionality, these components send and receive messages and perform 
+certain actions. The purpose of this document is to describe this interaction between the
+components (called a "flow") and to specify the messages that they will exchange.
+
+Note that as additional functionality is added to SFM, additional flows and messages
+will be added to this document.
+
 ---------
  General
 ---------
 
 * Messages may include extra information beyond what is specified below.
   Message consumers should ignore any extra information.
+* RabbitMQ will be used for the messaging queue. See the Messaging docs for additional
+  information. It is assumed in the flows below that components receive messages by
+  connecting to appropriately defined queues and publish messages by submitting them
+  to the appropriate exchange. 
 
---------------------------
- Harvest-related messages
---------------------------
+---------------------------------
+ Harvesting social media content
+---------------------------------
+
+Harvesting is the process of retrieving social media content from the APIs
+of social media services and writing to WARC files. It also includes extracting 
+urls for other web resources from the social media so that they can be
+harvested by a web harvester. (For example, the link for an image may be extracted
+from a tweet.)
 
 Background information
 ======================
@@ -30,10 +52,10 @@ Background information
   is likely that in general stream harvests will result in multiple warcs, but REST harvest will
   result in a single warc.
 
-Message flow
-============
+Flow
+====
 
-The following is the message flow for a harvester performing a REST harvest and 
+The following is the flow for a harvester performing a REST harvest and 
 creating a single warc:
 
 1. Requester publishes a harvest start message.
@@ -83,7 +105,7 @@ Messages
 Harvest start message
 ---------------------
 
-Example::
+Harvest start messages specify for a harvester the details of a harvest. Example::
 
     {
         "id": "sfmui:45",
@@ -110,6 +132,8 @@ Example::
         }
     }
 
+*TODO: Another example to go here once a second harvester is written.*
+
 * The routing key will be `harvest.start.<social media platform>.<type>`. For example,
   `harvest.start.flickr.flickr_photo`.
 * `id`: A globally unique identifier for the harvest, assigned by the requester.
@@ -125,7 +149,9 @@ Example::
 Web resource harvest start message
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Example::
+Harvesters will extract urls from the harvested social media content and
+publish a web resource harvest start message. This message is similar to
+other harvest start messages, with the differences noted below. Example::
 
     {
         "id": "flickr:45",
@@ -151,7 +177,7 @@ Example::
 Harvest stop message
 --------------------
 
-Example::
+Harvest stop messages tell a harvester perform a stream harvest to stop. Example::
 
     {
         "id": "sfmui:45"
@@ -163,7 +189,8 @@ Example::
 Harvest status message
 ----------------------
 
-Example::
+Harvest status messages allow a harvester to provide information on the harvests
+it performs. Example::
 
     {
         "id": "sfmui:45"
@@ -203,7 +230,8 @@ Example::
 Warc created message
 --------------------
 
-Example::
+Warc created message allow a harvester to provide information on the warcs that are
+created during a harvest. Example::
 
     {
     "warc": {
@@ -253,6 +281,7 @@ Example::
 * `apis_called`.`api`.`parameters`: A map of api parameter names to a list of parameter
   values. Only important parameters should be included.
 
--------------------------
- Export-related messages
--------------------------
+--------------------------------
+ Exporting social media content
+--------------------------------
+*TODO*
