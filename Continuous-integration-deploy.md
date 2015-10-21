@@ -74,7 +74,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         if [ "$?" != "0" ]; then
                 error_exit "Pulling smoke test failed"
         fi
-        docker run --rm --link ubuntu_sfmmasterrabbit_1:mq --link ubuntu_sfmmasterapp_1:ui gwul/sfm-docker-smoke
+        docker run --rm --link root_sfmmasterrabbit_1:mq --link root_sfmmasterapp_1:ui gwul/sfm-docker-smoke
         if [ "$?" != "0" ]; then
                 error_exit "Smoke test failed"
         fi
