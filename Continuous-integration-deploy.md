@@ -64,6 +64,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         fi
 
         #Start containers
+        docker-compose kill
         docker-compose up -d
         if [ "$?" != "0" ]; then
                 error_exit "Bringing up containers failed"
