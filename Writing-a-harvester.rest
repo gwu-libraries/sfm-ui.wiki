@@ -48,9 +48,9 @@ This is a **draft**. Once it is more stable, it will be moved to `docs/`.
   of the container so that a developer can make changes to the running code. For example, see
   the `Flickr harvester development image <https://github.com/gwu-libraries/sfm-flickr-harvester/tree/master/docker/dev>`_.
 * Create a development `docker-compose.yml`. This should include the development Docker image
-  and only the additional images that the harvester depends on, e.g., a Rabbit container.
-* When possible, use existing API libraries. For example, see the `Flickr harvester development
-  docker-compose.yml <https://github.com/gwu-libraries/sfm-flickr-harvester/blob/master/docker/dev.docker-compose.yml>`_.
+  and only the additional images that the harvester depends on, e.g., a Rabbit container. For 
+  example, see the `Flickr harvester development docker-compose.yml <https://github.com/gwu-libraries/sfm-flickr-harvester/blob/master/docker/dev.docker-compose.yml>`_.
+* When possible, use existing API libraries.
 * Consider write integration tests that test the harvester in an integration test environment.
   (That is, an environment that includes the other services that the harvester depends on.)
   For example, see XXX.
