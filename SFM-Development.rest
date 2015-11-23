@@ -104,3 +104,9 @@ Blocked ports
 When running on a remote VM, some ports (e.g., 15672 used by the RabbitMQ management console) may
 be blocked. `SSH port forwarding <https://help.ubuntu.com/community/SSH/OpenSSH/PortForwarding>`_
 can help make those ports available.
+
+Apache Logs
+^^^^^^^^^^^
+To view the stdout or stderr that we expect on console. We need to shell into the relevant docker container.
+For eg. using command: docker exec -it docker_container_name /bin/bash
+Once we are into shell we can see the stdout and stderr in apache error logs at /var/log/apache2/error.log
