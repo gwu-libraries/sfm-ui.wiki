@@ -70,6 +70,8 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
                 error_exit "Bringing up containers failed"
         fi
 
+        sleep 30
+
         #Run smoke tests
         docker pull gwul/sfm-docker-smoke
         if [ "$?" != "0" ]; then
