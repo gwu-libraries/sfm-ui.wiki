@@ -209,6 +209,10 @@ it performs. Example::
         },
         "uids": {
             "library_of_congress": "671366249@N03"
+        },
+        "warcs": {
+            "count": 3
+            "bytes": 345234242
         }
     }
 
@@ -226,6 +230,8 @@ it performs. Example::
 * `uids`: A map of tokens to uids for which a uid was identified while harvesting at not
   provided in the harvest start message.  For example, for Flickr a uid would be provided
   containing the NSID for a username.
+* `warcs`.`count`: The total number of WARCs created during this harvest.
+* `warcs`.`bytes`: The total number of bytes of the WARCs created during this harvest.
 
 Warc created message
 --------------------
@@ -244,42 +250,11 @@ created during a harvest. Example::
     "collection": {
         "path": "/var/folders/_d/3zzlntjs45nbq1f4dnv48c499mgzyf/T/tmpKwq9NL/test_collection", 
         "id": "test_collection"
-    },
-    "apis_called": [
-        {
-            "url": "https://api.flickr.com/services/rest/?nojsoncallback=1&user_id=131866249%40N02&method=flickr.people.getInfo&format=json",
-            "request_record": {
-                "id": "<urn:uuid:c7633ab5-353b-11e5-a958-2cf0ee020fec>"
-            }, 
-            "response_record": {
-                "id": "<urn:uuid:c7633eee-353b-11e5-9c8d-2cf0ee020fec>"
-            }, 
-            "api": {
-                "platform": "flickr", 
-                "method": "people.getInfo", 
-                "parameters": {
-                    "user_id": [
-                        "131866249@N02"
-                    ]
-                }
-            }, 
-            "date_harvested": "2015-07-28T15:17:36"
-        } 
-    ]
+    }
     }
 
 * The routing key will be `warc_created`.
 * Each warc created message will be for a single warc.
-* `apis_called`: A list of calls to the social media platform api that are recorded
-  in the warc.
-* `apis_called`.`url`: The url of the api that was called. Secret or authentication
-  information may be omitted.
-* `apis_called`.`request_record`: The id of the warc request record.
-* `apis_called`.`response_record`: The id of the warc response record.
-* `apis_called`.`api`: A representation of the call to the social media platform api.
-* `apis_called`.`api`.`method`: The api method.
-* `apis_called`.`api`.`parameters`: A map of api parameter names to a list of parameter
-  values. Only important parameters should be included.
 
 --------------------------------
  Exporting social media content
