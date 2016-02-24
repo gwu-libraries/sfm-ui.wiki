@@ -2,7 +2,7 @@
 (as of February 2016)
 
 ## Pre-release 1.0
-### Earlier milestones
+### Completed development includes:
 * Models for collections, seedsets, seeds, credentials, harvests, users, and groups
 * Support for harvesting to WARCs
 * Harvester: Twitter filter
@@ -18,10 +18,10 @@
 
 ### Milestone 0.5
 * UI: Complete collection, seedset, seeds pages
-* UI: Request export
-* UI: Preliminary credentials
-* UI: Basic harvest status information
-* UI: Record and display changes to collections, seedsets, seeds, and credentials
+* UI: Request export of seedset
+* UI: Preliminary credentials pages
+* UI: Basic harvest status information display
+* UI: Record and display changes to collections, seedsets, seeds, and credentials (audit log)
 * UI: Record and display change notes
 * UI: Display basic harvest information (next harvest, last harvest, last status)
 * UI: Models for warcs
@@ -32,15 +32,17 @@
 ### Milestone 0.6
 * UI: Preliminary terms of service / copyright / fair use notification
 * UI: Export notification and retrieval of export by user
-* UI: Starting/stopping stream harvest
+* UI: Starting/stopping stream harvests
 * Exporter: Twitter
 * Documentation: End-user docs
 * Documentation: Review technical docs for completeness
 * Documentation: Messaging specification for export
 * UI: Contextual help
-* Harvester: Web (may slip)
+* Harvester: Web (may push to next milestone)
 
 ## Post-release 1.0
+(ordering is very rough and will likely change)
+
 ### Most immediate
 * Harvester: Weibo (by July 2016)
 * Harvester: Twitter usertimeline and sample stream
@@ -61,8 +63,9 @@
 * Documentation: Complete documentation on writing a harvester, writing an exporter, and adding platform-specific components to UI.
 
 ### Less immediate
-* Fulltext search (in scope?)
-* Collection review support
 * Harvester: Tumblr
-* Harvester: Flickr additional API methods
 * Exporter: Tumblr
+* Harvester: Flickr additional API methods
+* Collection review support
+* Fulltext search (in scope?)
+
