@@ -40,6 +40,8 @@
 * UI: Contextual help
 * Harvester: Web (may push to next milestone)
 
+See [1.0 release description](https://github.com/gwu-libraries/sfm-ui/wiki/1.0-release-description)
+
 ## Post-release 1.0
 (ordering is very rough and will likely change)
 
