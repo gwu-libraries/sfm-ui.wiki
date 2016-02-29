@@ -20,7 +20,6 @@
 * UI: Complete collection, seedset, seeds pages
 * UI: Request export of seedset
 * UI: Preliminary credentials pages
-* UI: Basic harvest status information display
 * UI: Record and display changes to collections, seedsets, seeds, and credentials (audit log)
 * UI: Record and display change notes
 * UI: Display basic harvest information (next harvest, last harvest, last status)
