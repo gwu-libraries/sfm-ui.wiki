@@ -1,6 +1,6 @@
 Welcome to the sfm wiki!
 
-We will be posting docs here related to the scope, design, and development of sfm.  For documentation specific to sfm installation, configuration, and day-to-day operations, see the [read the docs link to come].
+We will be posting docs here related to the scope, design, and development of sfm.  For documentation specific to sfm installation, configuration, and day-to-day operations, see the [sfm readthedocs site](http://sfm.readthedocs.org/en/latest/).
 
 ### Project scope and background
 
