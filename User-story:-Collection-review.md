@@ -1,11 +1,1 @@
-The GWU SFM team holds its periodic collection review.  They consider a list of five collections that are not marked as for permanent retention and are no longer actively harvesting or have been harvesting for a long period of time.
-
-The first collection has been harvesting for almost 2 years.  However, they are aware that the researcher is performing a long-term study and so ignore this collection.
-
-The second collection has been harvesting for a year and a half.  Not familiar with the collection, Melvin, the representative from GWU’s Special Collection Research Center (SCRC) contacts the researcher to ask about the research status.  Melvin learns that the researcher has completed her research and no longer requires the collection.  Melvin determines that the collection is of sufficient interest that SCRC would like to adopt the collection.  He logs into SFM (Melvin is an administrative user) and changes the ownership of the collection to the SCRC group, marks the collection as for permanent retention, and records a note explaining the decision to adopt the collection.  He notices that the ownership change, the change of archival status, and the note appears in the log for the collection.
-
-The third collection has not been harvested for 3 months.  Again, Melvin contacts the researcher.  The researcher states that she is still analyzing the results so Melvin takes no further action on the collection.
-
-The fourth collection has not been harvested for 5 months.  When Melvin attempts to contact the researcher, he learns that she has graduated.  The collection is not within a collecting area for SCRC.  Melvin logs into SFM and deletes the collection, providing a note explaining his action.  The collection is marked as deleted, data is deleted from other SFM services, and data files are deleted.  The record for the collection is still available to SFM administrators, but not other users.
-
-The fifth collection has not been harvested for 5 months as well.  Melvin learns from the researcher that the collection will be used for a class that she periodically teaches.  Melvin logs into SFM, marks the collection as for permanent retention and records a note explaining the decision to mark it as as such.  Marvin also decides for the collection to be fulltext indexed.
+User stories are now maintained on the [Social Feed Manager project pages](http://gwu-libraries.github.io/sfm-ui/about/user-stories).
