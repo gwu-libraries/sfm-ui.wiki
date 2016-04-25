@@ -17,9 +17,11 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         apt-get install python-pip
         pip install -U docker-compose
 
-2. Follow [these](http://linuxconfig.org/configuring-gmail-as-sendmail-email-relay) (or similar) instructions for setting up email.
+2. Log out and log back in. Verify that docker is working with `docker ps`.
 
-3. Add the deploy script as `/home/ubuntu/run_sfm.sh`:
+3. Follow [these](http://linuxconfig.org/configuring-gmail-as-sendmail-email-relay) (or similar) instructions for setting up email.
+
+4. Add the deploy script as `/home/ubuntu/run_sfm.sh`:
 
         #!/bin/bash 
 
@@ -88,7 +90,7 @@ and then make executable:
 
         chmod +x /home/ubuntu/run_sfm.sh
 
-4. Setup cron to run script at 1am every night and email the results:
+5. Setup cron to run script at 1am every night and email the results:
 
         sudo crontab -e
 
