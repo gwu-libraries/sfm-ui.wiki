@@ -10,6 +10,7 @@
 3. For sfm-docker:
    1. Decide on the version increment, incrementing for the largest change of any component.
    2. Update the versions of the components in `prod.docker-compose.yml` and commit.
-   3. In a test environment, instantiate containers using `prod.docker-compose.yml` and test. Note that you may have to wait for Docker Hub to build the images for the component releases.
-   4. Create a github release, following directions above.  The release notes should provide an overview of the release, as well as linking to the release notes of all changed components.
+   3. Update the versions of the components in `docker/prod/processing/Dockerfile` and commit.
+   4. In a test environment, instantiate containers using `prod.docker-compose.yml` and test. Note that you may have to wait for Docker Hub to build the images for the component releases.
+   5. Create a github release, following directions above.  The release notes should provide an overview of the release, as well as linking to the release notes of all changed components.
 4. Announce the release on sfm-dev list.
