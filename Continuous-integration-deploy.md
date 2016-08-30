@@ -50,23 +50,33 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         fi
 
         #Get files
-        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/master.docker-compose.yml > docker-compose.yml
+        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/example.docker-compose.yml > docker-compose.yml
         if [ "$?" != "0" ]; then
                 error_exit "Fetching docker-compose.yml failed"
         fi
-        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/example.secrets.env > secrets.env
+        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/example.env > .env
         if [ "$?" != "0" ]; then
-                error_exit "Fetching secrets.env failed"
+                error_exit "Fetching .env failed"
+        fi
+        curl -L https://github.com/gwu-libraries/sfm-docker/raw/master/smoketests.docker-compose.yml > smoketests.docker-compose.yml
+        if [ "$?" != "0" ]; then
+                error_exit "Fetching smoketests.docker-compose.yml failed"
         fi
 
+        #Kill and delete existing
+        docker kill $(docker ps -q)
+        docker rm $(docker ps -a -q)
+
+        #Remove dangling images
+        docker rmi $(docker images -q -f dangling=true)
+
         #Pull containers
-        docker-compose pull
+        docker-compose -f docker-compose.yml -f smoketests.docker-compose.yml pull
         if [ "$?" != "0" ]; then
                 error_exit "Pulling containers failed"
         fi
 
         #Start containers
-        docker-compose kill
         docker-compose up -d
         if [ "$?" != "0" ]; then
                 error_exit "Bringing up containers failed"
@@ -75,11 +85,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         sleep 30
 
         #Run smoke tests
-        docker pull gwul/sfm-docker-smoke
-        if [ "$?" != "0" ]; then
-                error_exit "Pulling smoke test failed"
-        fi
-        docker run --rm --link root_sfmmasterrabbit_1:mq --link root_sfmmasterapp_1:ui gwul/sfm-docker-smoke
+        docker-compose -f docker-compose.yml -f smoketests.docker-compose.yml run --rm smoketests /bin/bash -c "appdeps.py --port-wait mq:5672 --port-wait ui:80 && python -m unittest discover"
         if [ "$?" != "0" ]; then
                 error_exit "Smoke test failed"
         fi
