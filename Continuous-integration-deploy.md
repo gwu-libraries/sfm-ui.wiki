@@ -85,7 +85,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         sleep 30
 
         #Run smoke tests
-        docker-compose -f docker-compose.yml -f smoketests.docker-compose.yml run --rm smoketests /bin/bash -c "appdeps.py --port-wait mq:5672 --port-wait ui:80 && python -m unittest discover"
+        docker-compose -f docker-compose.yml -f smoketests.docker-compose.yml run --rm smoketests /bin/bash -c "appdeps.py --port-wait mq:5672 --port-wait ui:8080 && python -m unittest discover"
         if [ "$?" != "0" ]; then
                 error_exit "Smoke test failed"
         fi
