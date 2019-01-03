@@ -5,10 +5,11 @@
    2. Create a github release.  The tag version should be the version number, e.g., "0.2.1".  The tag title should be "v" followed by the version number, e.g., "v0.2.1".  Provide release notes as the release description.
 2. Decide on whether to increment the version of the core components by major, minor, or patch.
 3. For sfm-utils and then sfm-twitter-harvester, sfm-flickr-harvester, sfm-weibo-harvester, sfm-tumblr-harvester, sfm-ui:
-   1. Change the version number in configuration files by executing `bumpversion <major or minor or patch`.
-   2. Change the version of warcprox or others in `requirements/requirements.txt` if necessary.
-   3. Commit and push.
-   4. Create a github release.  The tag version should be the version number, e.g., "0.2.1".  The tag title should be "v" followed by the version number, e.g., "v0.2.1".  Provide release notes as the release description.
+   1. In your virtualenv, `pip install bumpversion`
+   2. Change the version number in configuration files by executing `bumpversion <major or minor or patch>`.  Use a keyword of `major`, `minor`, or `patch` rather than the new version number.
+   3. Change the version of warcprox or others in `requirements/requirements.txt` if necessary.
+   4. Commit and push.
+   5. Create a github release.  The tag version should be the version number, e.g., "0.2.1".  The tag title should be "v" followed by the version number, e.g., "v0.2.1".  Provide release notes as the release description.
 4. For sfm-docker:
    1. Change the version number in configuration files by executing `bumpversion <major or minor or patch`.
    2. Commit and push.
