@@ -1,6 +1,6 @@
 ## Hosting at readthedocs.io:
 
-To review and trigger builds manually, go to readthedocs.io and log in. The sfm project is the current documentation. 
+SFM documentation lives at [sfm.readthedocs.io](https://sfm.readthedocs.io). To review and trigger builds manually, go to [readthedocs.io](https://readthedocs.io) and log in. The sfm project is the current documentation. 
 
 ## Setting up docs on your VM:
 
