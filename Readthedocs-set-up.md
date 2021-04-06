@@ -10,7 +10,7 @@ SFM documentation lives at [sfm.readthedocs.io](https://sfm.readthedocs.io). To 
 
 2. Build the docs and run on a specific port:
 
-  `sphinx-autobuild docs docs/_build/html -H 0.0.0.0 -p 8888`
+  `sphinx-autobuild docs docs/_build/html --host 0.0.0.0 --port 8888`
 
 Note that the port must be open in the WRLC firewall for your dev VM.
 
