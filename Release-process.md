@@ -9,7 +9,8 @@
    2. Change the version number in configuration files by executing `bumpversion <major or minor or patch>`.  Use a keyword of `major`, `minor`, or `patch` rather than the new version number.
    3. Change the version of warcprox or others in `requirements/requirements.txt` if necessary.
    4. Commit and push.
-   5. Create a github release.  The tag version should be the version number, e.g., "0.2.1".  The tag title should be "v" followed by the version number, e.g., "v0.2.1".  Provide release notes as the release description.
+   5. Create a github release.  The tag version should be the version number, e.g., "2.4.0".  
+   6. The release title should be "Version " followed by the version number, e.g., "Version 2.4.0".  Provide release notes as the release description.
 4. For sfm-docker:
    1. Change the version number in configuration files by executing `bumpversion <major or minor or patch`.
    2. Commit and push.
