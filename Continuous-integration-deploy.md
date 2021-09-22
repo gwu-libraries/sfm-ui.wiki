@@ -1,6 +1,6 @@
 # Continuous integration deploy
 
-The following describes the steps for setting up a continuous integration deploy on an Amazon EC2 Ubuntu Server 14.04 LTS.  It can be readily adapted to other environments.
+The following describes the steps for setting up a continuous integration deploy on an Amazon EC2 Ubuntu Server 18.04 LTS.  It can be readily adapted to other environments.
 
 The deploy upgrades docker and docker-compose, fetches the latest `docker-compose.yml`, pulls the latest images, and restarts the containers.
 
@@ -102,4 +102,4 @@ and then make executable:
 
 and add line (with appropriate email address):
 
-        0 1 * * * /home/ubuntu/run_sfm.sh > /home/ubuntu/log.txt 2>&1; cat /home/ubuntu/log.txt | mail -s "`tail -1 /home/ubuntu/log.txt`" justinlittman@email.gwu.edu
+        0 1 * * * /home/ubuntu/run_sfm.sh > /home/ubuntu/log.txt 2>&1; cat /home/ubuntu/log.txt | mail -s "`tail -1 /home/ubuntu/log.txt`" sfmadmin@email.gwu.edu
