@@ -1,7 +1,7 @@
 
 | Docker image | Location |
 | ------------ | -------- |
-| sfm-base | sfm-utils/docker/base/Dockerfile |
+| sfm-base | [sfm-utils/docker/base/Dockerfile](https://github.com/gwu-libraries/sfm-utils/blob/master/docker/base/Dockerfile) |
 | sfm-ui-db | sfm-ui/docker/db/Dockerfile |
 | sfm-rabbitmq | sfm-utils/docker/mq/Dockerfile |
 | sfm-data |sfm-docker/Dockerfile-data |
