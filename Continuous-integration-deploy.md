@@ -82,7 +82,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
                 error_exit "Bringing up containers failed"
         fi
 
-        sleep 30
+        sleep 60
 
         #Run smoke tests
         docker-compose -f docker-compose.yml -f smoketests.docker-compose.yml run --rm smoketests /bin/bash -c "appdeps.py --port-wait mq:5672 --port-wait ui:8080 && python -m unittest discover"
