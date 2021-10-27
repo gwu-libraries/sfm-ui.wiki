@@ -13,15 +13,19 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
 
         apt-get update
         curl -sSL https://get.docker.com/ | sh
-        usermod -aG docker ubuntu
-        apt-get install python-pip
-        pip install -U docker-compose
+
+2.  Manually add your user to the docker group in `/etc/group` or if using AWS, add the ubuntu user: `usermod -aG docker ubuntu`
+
+3.  Still as root user:
+
+        apt-get install python3-pip
+        pip3 install -U docker-compose
 
 2. Log out and log back in. Verify that docker is working with `docker ps`.
 
 3. Follow [these](http://linuxconfig.org/configuring-gmail-as-sendmail-email-relay) (or similar) instructions for setting up email.
 
-4. Add the deploy script as `/home/ubuntu/run_sfm.sh`:
+4. Add the deploy script as `/opt/sfm/run_sfm.sh` or if on AWS as `/home/ubuntu/run_sfm.sh`:
 
         #!/bin/bash 
 
@@ -44,7 +48,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
         	error_exit "Docker install failed"
         fi
 
-        pip install -U docker-compose
+        pip3 install -U docker-compose
         if [ "$?" != "0" ]; then
                 error_exit "Upgrading docker-compose failed"
         fi
@@ -94,7 +98,7 @@ All usernames and passwords can be found in `docker-compose.yml` and `example.se
 
 and then make executable:
 
-        chmod +x /home/ubuntu/run_sfm.sh
+        chmod +x /opt/sfm/run_sfm.sh
 
 5. Setup cron to run script at 1am every night and email the results:
 
@@ -102,4 +106,4 @@ and then make executable:
 
 and add line (with appropriate email address):
 
-        0 1 * * * /home/ubuntu/run_sfm.sh > /home/ubuntu/log.txt 2>&1; cat /home/ubuntu/log.txt | mail -s "`tail -1 /home/ubuntu/log.txt`" sfmadmin@email.gwu.edu
+        0 1 * * * /opt/sfm/run_sfm.sh > /opt/sfm/log.txt 2>&1; cat /opt/sfm/log.txt | mail -s "`tail -1 /opt/sfm/log.txt`" sfmadmin@email.gwu.edu
