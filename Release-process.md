@@ -17,3 +17,5 @@
    3. Create a github release, following directions above. Creating the github release before testing is necessary so that the sfm-processing image is built. Adding the release notes can be delayed until after testing.
    4. In a test environment, instantiate containers using `example.prod.docker-compose.yml` and test. Note that you may have to wait for Docker Hub to build the images for the component releases.
    5. Add the release notes if not already done.  The release notes should provide an overview of the release, as well as linking to the release notes of all changed components.
+
+Draft and publish a blog post for the release, highlighting changes and pointing to the release notes for sfm-ui. The blog posts are part of the Github Pages SFM site on the gh-pages branch of the sfm-ui repo. 
