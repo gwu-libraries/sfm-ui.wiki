@@ -6,13 +6,13 @@
 2. Decide on whether to increment the version of the core components by major, minor, or patch.
 3. For sfm-utils (do sfm-utils first!) and then sfm-twitter-harvester, sfm-flickr-harvester, sfm-weibo-harvester, sfm-tumblr-harvester, sfm-ui:
    1. In your virtualenv, `pip install bumpversion`
-   2. Change the version number in configuration files by executing `bumpversion <major or minor or patch>`.  Use a keyword of `major`, `minor`, or `patch` rather than the new version number.
+   2. Change the version number in configuration files by executing `bumpversion <major or minor or patch>`.  Use a keyword of `major`, `minor`, or `patch` rather than the new version number, e.g. `bumpversion minor`
    3. Change the version of warcprox or others in `requirements/requirements.txt` if necessary.
    4. Commit and push.
-   5. Create a github release.  The tag version should be the version number, e.g., "2.4.0".  `git tag -a 2.4.0 -m "2.4.0"
+   5. Create a github release.  The tag version should be the version number, e.g., "2.4.0".  `git tag -a 2.4.0 -m "2.4.0"`
    6. The release title should be "Version " followed by the version number, e.g., "Version 2.4.0".  Provide release notes as the release description.
 4. For sfm-docker:
-   1. Change the version number in configuration files by executing `bumpversion <major or minor or patch`.
+   1. Change the version number in configuration files by executing `bumpversion <major or minor or patch>`.
    2. Commit and push.
    3. Create a github release, following directions above. Creating the github release before testing is necessary so that the sfm-processing image is built. Adding the release notes can be delayed until after testing.
    4. In a test environment, instantiate containers using `example.prod.docker-compose.yml` and test. Note that you may have to wait for Docker Hub to build the images for the component releases.
