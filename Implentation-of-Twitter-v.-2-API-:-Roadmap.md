@@ -34,4 +34,18 @@ This document provides an overview of changes in the Twitter v. 2 API/twarc2 and
 
 * Sample stream in v.1 will be turned off in October 2022.
 
-## 
+## Development Plan
+
+### Phase 1 (July-August, 2022)
+
+1. Implement support for the v.2 Search API to support users with Academic Research access (for historical search). This targets an important use case we currently aren't able to support on v.1.
+
+2. Implement support for the v. 2 Sample Stream API, since version 1 of this API will be deprecated in October 2022.
+
+3. Release a beta version on the SFM sandbox and invite users to help us test it before rolling it into production. This will be particularly useful, since the development team at GW does not have Academic Research access credentials.
+
+### Phase 2
+
+1. Implement support for the v.2 Timeline API.
+
+2. Implement support for the v.2 Streaming API.
